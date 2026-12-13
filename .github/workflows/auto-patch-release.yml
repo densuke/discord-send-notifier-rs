@@ -24,6 +24,11 @@ on:
 permissions:
   contents: write
 
+# 依存更新が続けてマージされたとき、bump の push が競合 (fetch first) して失敗しないよう直列にする。
+concurrency:
+  group: auto-patch-release
+  cancel-in-progress: false
+
 jobs:
   bump:
     runs-on: ubuntu-latest
