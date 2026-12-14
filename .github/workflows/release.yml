@@ -14,6 +14,13 @@ on:
   push:
     tags:
       - 'v*'
+  # タグは作られたのにリリースが出なかった版 (v0.1.9・v0.1.10) を、Actions の画面から出し直す。
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'リリースするタグ名 (例: v0.1.10)'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -22,4 +29,4 @@ jobs:
   call-build-release:
     uses: ./.github/workflows/build-release.yml
     with:
-      tag: ${{ github.ref_name }}
+      tag: ${{ inputs.tag || github.ref_name }}

@@ -68,7 +68,8 @@ jobs:
             target: aarch64-unknown-linux-musl
             asset: discord-send-notifier-aarch64-linux-musl
             setup: sudo apt-get update && sudo apt-get install -y musl-tools
-          - os: macos-14
+          # macos-14 のランナーは受け付けられなくなった (11/05・12/13 の回でビルドが取り消され、リリースが出なかった)
+          - os: macos-latest
             target: aarch64-apple-darwin
             asset: discord-send-notifier-aarch64-macos
             setup: "true"
